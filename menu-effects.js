@@ -1,4 +1,4 @@
-// У всех эффектов общий холст и один таймер кадров.
+// У погоды и наставника один таймер кадров.
 const weather = document.querySelector("#weather");
 const context = weather.getContext("2d");
 const effectsButton = document.querySelector("#effects");
@@ -10,6 +10,78 @@ let effectsEnabled = !reducedMotion.matches;
 let animationId;
 let lastFrame;
 let elapsed = 0;
+
+// В каждой ячейке атласа собраны только подвижные части наставника.
+const mentorImage = document.querySelector(".mentor");
+const mentorCanvas = document.createElement("canvas");
+const mentorContext = mentorCanvas.getContext("2d");
+const mentorSheet = new Image();
+const mentorFrameTime = 100; // 10 кадров в секунду
+const mentorFrameCount = 48; // Один вдох и выдох за 4,8 секунды
+const mentorColumns = 8;
+const mentorCellWidth = 256;
+const mentorCellHeight = 288;
+
+// Координаты в ячейке, размеры и положение на исходном рисунке.
+const mentorParts = [
+    { x: 0, y: 0, width: 80, height: 56, left: 112, top: 0 },       // Кончик шляпы
+    { x: 80, y: 0, width: 176, height: 64, left: 88, top: 88 },     // Волосы и плечи
+    { x: 0, y: 64, width: 256, height: 200, left: 8, top: 152 },    // Складки плаща
+    { x: 72, y: 264, width: 72, height: 24, left: 80, top: 352 }    // Нижний край
+];
+let mentorReady = false;
+let mentorStart;
+let lastMentorFrame;
+
+// Пока оба изображения не готовы, в меню остаётся оригинал.
+async function loadMentorFrames() {
+    mentorSheet.src = "assets/menu/menu-mentor-frames.webp";
+    try {
+        await Promise.all([mentorImage.decode(), mentorSheet.decode()]);
+    } catch {
+        mentorSheet.removeAttribute("src"); // Повторим при следующем включении.
+        return;
+    }
+
+    // Посох, кисть и ступни рисуем один раз в исходных координатах.
+    mentorCanvas.width = mentorImage.naturalWidth;
+    mentorCanvas.height = mentorImage.naturalHeight;
+    mentorCanvas.className = mentorImage.className;
+    mentorCanvas.setAttribute("role", "img");
+    mentorCanvas.setAttribute("aria-label", mentorImage.alt);
+    mentorContext.drawImage(mentorImage, 0, 0);
+    mentorReady = true;
+}
+
+// Отсчитываем цикл с первого видимого кадра, независимо от скорости загрузки.
+function drawMentor() {
+    if (!mentorReady) {
+        return;
+    }
+    if (lastMentorFrame === undefined) {
+        mentorStart = elapsed;
+        mentorImage.replaceWith(mentorCanvas);
+    }
+
+    // Округляем до миллисекунд, чтобы погрешность таймера не задерживала кадр.
+    const milliseconds = Math.round((elapsed - mentorStart) * 1000);
+    const frame = Math.floor(milliseconds / mentorFrameTime) % mentorFrameCount;
+    if (frame === lastMentorFrame) {
+        return;
+    }
+    lastMentorFrame = frame;
+
+    // Очищаем следы предыдущего силуэта перед выводом нового кадра.
+    const cellX = (frame % mentorColumns) * mentorCellWidth;
+    const cellY = Math.floor(frame / mentorColumns) * mentorCellHeight;
+    for (const { x, y, width, height, left, top } of mentorParts) {
+        mentorContext.clearRect(left, top, width, height);
+        mentorContext.drawImage(
+            mentorSheet, cellX + x, cellY + y, width, height,
+            left, top, width, height
+        );
+    }
+}
 
 // Рисуем полосы тумана один раз. В кадре только сдвигаем готовые слои.
 function createMist() {
@@ -182,6 +254,7 @@ function animate(now) {
     lastFrame = now;
     const seconds = Math.min(interval / 1000, 0.08);
     elapsed += seconds;
+    drawMentor();
     context.clearRect(0, 0, weather.width, weather.height);
     drawLightning();
     drawMist(distantMist, 135, 4, 0.46);
@@ -197,7 +270,14 @@ function updateAnimation() {
     context.clearRect(0, 0, weather.width, weather.height);
     effectsButton.textContent = effectsEnabled ? "Остановить эффекты" : "Включить эффекты";
 
-    if (effectsEnabled && !document.hidden) {
+    // При отключении эффектов возвращаем оригинал, а в скрытой вкладке просто ждём.
+    if (!effectsEnabled) {
+        mentorCanvas.replaceWith(mentorImage);
+        lastMentorFrame = undefined;
+    } else if (!document.hidden) {
+        if (!mentorSheet.src) {
+            loadMentorFrames();
+        }
         animationId = requestAnimationFrame(animate);
     }
 }
