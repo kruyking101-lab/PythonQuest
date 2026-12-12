@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">
+    <!-- Плащ и тень под полями шляпы. -->
+    <path fill="#100e22" d="M4 48v-5h4v-4h5v-3h4V25h16v11h4v3h4v4h3v5Z"/>
+    <path fill="#6444a0" d="M4 48v-5h4v-4h5v-4h4v3h3v3h3v3h-5v-2h-5v3H9v3Zm40 0v-5h-3v-4h-4v-4h-4v3h-3v3h-3v3h5v-2h5v3h3v3Z"/>
+    <path fill="#b494ed" d="M8 39h5v2H8zm5-4h4v2h-4zm20 0h4v2h-4z"/>
+    <!-- Остроконечная шляпа с золотой лентой. -->
+    <path fill="#392667" d="M2 28v-3h4v-2h5v-2h3v-5h3v-5h3V7h4V4h12v3h4v5h-3v-2h-6v6h2v5h3v2h6v2h4v3h-6v2H9v-2Z"/>
+    <path fill="#976dd5" d="M2 25h4v-2h5v-2h3v-5h3v-5h3V7h4V4h12v2H26v3h-3v4h-2v5h-3v4h-5v3H6v2H2Z"/>
+    <path fill="#ecb760" d="M14 20h19v3H14zm9 23h4v4h-4Z"/>
+    <path fill="#82ffef" d="M20 31h3v2h-3zm7 0h3v2h-3zm-4-12h4v5h-4Z"/>
+</svg>

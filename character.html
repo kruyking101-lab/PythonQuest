@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Выбор персонажа — Python Quest</title>
+        <link rel="stylesheet" href="character.css">
+        <script src="character.js" defer></script>
+    </head>
+
+    <body>
+        <main>
+            <!-- Заголовок экрана выбора. -->
+            <p>✦　Python Quest　✦</p>
+            <h1>Выбери персонажа</h1>
+
+            <!-- Игрок может выбрать только одного героя. -->
+            <form action="level1.html" autocomplete="off">
+                <div class="cards" role="radiogroup" aria-label="Персонаж">
+                    <!-- Временный портрет мага. -->
+                    <label>
+                        <input type="radio" name="character" value="mage" required>
+                        <img src="mage.svg" alt="">
+                        Маг
+                    </label>
+
+                    <!-- Временный портрет эльфа. -->
+                    <label>
+                        <input type="radio" name="character" value="elf" required>
+                        <img src="elf.svg" alt="">
+                        Эльф-лучник
+                    </label>
+                </div>
+
+                <button disabled>Начать приключение</button>
+            </form>
+
+            <!-- Возврат без начала игры. -->
+            <a href="index.html">← В главное меню</a>
+        </main>
+    </body>
+</html>

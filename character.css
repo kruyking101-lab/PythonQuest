@@ -1,0 +1,129 @@
+/* Звёздное небо над лесом. */
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: #ffdfa1;
+    background:
+        url("forest.svg") bottom / 100% 52% no-repeat,
+        radial-gradient(circle, #ffdb9866 1px, transparent 1.5px) 0 0 / 129px 151px,
+        radial-gradient(circle, #99fff559 1px, transparent 1.5px) 29px 35px / 89px 93px,
+        radial-gradient(ellipse at 50% 88%, #236363, #14192d 65%, #090b18);
+}
+
+/* Заголовок и название игры. */
+main {
+    width: min(94%, 610px);
+    padding: 32px 0;
+}
+
+p {
+    margin: 0;
+    color: #71ebd5;
+    font: bold 13px sans-serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(29px, 6vw, 52px);
+    margin: 14px 0 34px;
+    text-shadow: 0 3px 4px #070918;
+}
+
+/* Две равные карточки с двойной рамкой. */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(10px, 4vw, 30px);
+}
+
+label {
+    position: relative;
+    padding: 12% 6% 9%;
+    border: 2px solid #d5ab66;
+    outline: 1px solid #906f44;
+    outline-offset: -7px;
+    background: linear-gradient(#1b1930, #100e20);
+    cursor: pointer;
+    font-size: clamp(18px, 4vw, 30px);
+    box-shadow: 0 12px 30px #04081388;
+}
+
+/* Квадрат под сменный пиксельный портрет. */
+img {
+    display: block;
+    width: 86%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    margin: auto auto 9%;
+    image-rendering: pixelated;
+    background: radial-gradient(circle, #8463c5, #443369 45%, transparent 70%);
+    border-bottom: 1px solid #d5ab66;
+}
+
+input[value="elf"] + img {
+    background: radial-gradient(circle, #46bea8, #175155 45%, transparent 70%);
+}
+
+/* Ромб на верхней грани показывает выбор. */
+input {
+    appearance: none;
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    margin: 0;
+    width: 18px;
+    height: 18px;
+    transform: translateX(-50%) rotate(45deg);
+    background: #141327;
+    border: 2px solid #edc17a;
+    cursor: pointer;
+}
+
+input:checked {
+    background: #73ffe3;
+    border-color: #73ffe3;
+    box-shadow: inset 0 0 0 3px #102533;
+}
+
+label:hover,
+label:focus-within {
+    outline: 2px solid #fff3cc;
+}
+
+label:has(:checked) {
+    border-color: #73ffe3;
+    color: #92ffea;
+    box-shadow: 0 0 26px #47ffda55, inset 0 0 38px #39e6c52e;
+}
+
+/* Переход на уровень и возврат в меню. */
+button {
+    display: block;
+    margin: 36px auto 22px;
+    padding: 14px 26px;
+    background: #69e3cb;
+    border: 2px solid #aeffed;
+    color: #092230;
+    font: bold 20px Georgia, serif;
+    cursor: pointer;
+}
+
+button:disabled {
+    background: #192333;
+    color: #b0b6c4;
+    border-color: #687485;
+    cursor: default;
+}
+
+button:enabled:hover {
+    background: #aeffed;
+}
+
+a {
+    color: #ffdfa1;
+    text-underline-offset: 4px;
+}

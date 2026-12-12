@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" preserveAspectRatio="none">
+    <!-- Сосны у подножия гор. -->
+    <defs>
+        <path id="pine" d="M0 0l-20 62 10-4-24 52 15-6-27 56h92l-27-56 15 6-24-52 10 4Z"/>
+        <g id="grove">
+            <use href="#pine" transform="translate(0 60) scale(2.8)"/>
+            <use href="#pine" transform="translate(90 160) scale(2.1)"/>
+            <use href="#pine" transform="translate(165 270) scale(1.5)"/>
+            <use href="#pine" transform="translate(240 245) scale(1.7)"/>
+            <use href="#pine" transform="translate(320 325) scale(1.1)"/>
+            <use href="#pine" transform="translate(380 355)"/>
+        </g>
+    </defs>
+    <!-- Дальние вершины и ближний лес. -->
+    <path fill="#183139" d="M0 170 128 65 212 162 254 137 520 360 760 330 996 109 1034 143 1150 23 1200 82V480H0Z"/>
+    <path fill="#10212e" d="M0 110 190 259 313 190 600 433 804 292 875 312 1120 133 1200 235V480H0Z"/>
+    <g fill="#080e19">
+        <use href="#grove"/>
+        <use href="#grove" transform="translate(1200 0) scale(-1 1)"/>
+        <path d="M0 335 600 470 1200 335V480H0Z"/>
+    </g>
+</svg>

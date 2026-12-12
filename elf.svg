@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">
+    <!-- Капюшон и плащ. -->
+    <path fill="#0c1724" d="M3 48v-6h4v-4h5v-4h-2V20h2v-6h4v-4h5V7h9v3h4v5h3v6h2v14h-3v3h5v4h4v6Z"/>
+    <path fill="#14675f" d="M3 48v-6h4v-4h5v-4h-2V20h2v-6h4v-4h5V7h9v3h4v5h3v6h2v14h-3v3h5v4h4v6h-8v-5h-8v-3h4v-4h2V24h-5v-3h-5v-3h-3v3h-4v4h-4v10h3v4h5v4H11v5Z"/>
+    <path fill="#49baa1" d="M10 28v-8h2v-6h4v-4h5V7h9v2h-7v3h-5v4h-3v5h-2v7zm4 7h3v4h-3zm3 4h5v2h-5zm13-18h5v3h-5zm-5-3h5v3h-5Z"/>
+    <!-- Заострённые уши и застёжка. -->
+    <path fill="#ecb760" d="M2 20h3v3h4v2h5v7h-4v-2H7v-3H4v-3H2zm44 0h-3v3h-4v2h-5v7h4v-2h3v-3h3v-3h2zM22 42h5v5h-5Z"/>
+    <path fill="#82ffef" d="M18 28h4v2h-4zm9 0h4v2h-4zm-4 15h3v3h-3Z"/>
+</svg>
