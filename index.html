@@ -5,11 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Shadow of Refactoring</title>
         <link rel="stylesheet" href="menu.css">
+        <script src="menu-effects.js" defer></script>
     </head>
     <body>
         <main class="scene">
             <h1><img class="logo" src="assets/menu/menu-logo.webp" alt="Shadow of Refactoring"></h1>
             <img class="mentor" src="assets/menu/menu-mentor-plain.webp" alt="Волшебник смотрит на замок">
+            <canvas id="weather" width="640" height="360" aria-hidden="true"></canvas>
             <!-- Отдельные элементы управления поверх металлической панели. -->
             <nav aria-label="Главное меню">
                 <a href="character.html">Новая игра</a>
@@ -17,6 +19,7 @@
                 <button disabled>Выбор уровня</button>
                 <button disabled>Настройки</button>
             </nav>
+            <button id="effects" type="button" hidden>Остановить эффекты</button>
         </main>
     </body>
 </html>
