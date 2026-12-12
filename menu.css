@@ -1,0 +1,149 @@
+/* Сохраняем пропорции сцены на широких экранах. */
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background: #04121b;
+}
+
+.scene {
+    position: relative;
+    width: min(100vw, 177.778svh);
+    aspect-ratio: 16 / 9;
+    background: url(assets/menu/menu-background.webp) center / cover;
+    container-type: inline-size;
+}
+
+h1 {
+    margin: 0;
+}
+
+.logo, .mentor, nav {
+    position: absolute;
+}
+
+.logo {
+    width: 35%;
+    left: 3.28%;
+    top: 3.33%;
+}
+
+.mentor {
+    width: 30%;
+    left: .31%;
+    top: 31.94%;
+}
+
+/* Отступы оставляют место для цепей и кристаллов. */
+nav {
+    box-sizing: border-box;
+    top: 0;
+    right: 1.4%;
+    width: 31.25%;
+    aspect-ratio: 800 / 1291;
+    background: url(assets/menu/menu-panel.webp) center / 100% 100% no-repeat;
+    padding: 14% 3.15% 7.5%;
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    gap: 5%;
+}
+
+nav > * {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #ffda92;
+    font: bold 2.45cqw Georgia, serif;
+    text-shadow: 0 2px 2px #160613;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    isolation: isolate;
+    transition: transform 90ms;
+}
+
+/* Меняем яркость рамки отдельно от текста. */
+nav > *::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url(assets/menu/button.svg) center / 100% 100% no-repeat;
+    z-index: -1;
+    transition: filter 120ms;
+}
+
+nav > :disabled {
+    opacity: .68;
+    cursor: default;
+}
+
+@media (hover: hover) {
+    nav > :not(:disabled):hover::before {
+        background-image: url(assets/menu/button-gold.svg);
+        filter: drop-shadow(0 0 5px #ffae36);
+    }
+}
+
+nav > :focus-visible {
+    outline: 2px solid #fff3ae;
+    outline-offset: 3px;
+}
+
+nav > :focus-visible::before {
+    background-image: url(assets/menu/button-gold.svg);
+    filter: drop-shadow(0 0 5px #ffae36);
+}
+
+/* При нажатии кнопка слегка опускается. */
+nav > :not(:disabled):active {
+    transform: translateY(3%) scale(.97);
+}
+
+nav > :not(:disabled):active::before {
+    background-image: url(assets/menu/button-gold.svg);
+    filter: brightness(.84) drop-shadow(0 0 3px #ffae36);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    nav > *, nav > *::before {
+        transition: none;
+    }
+}
+
+/* На узком экране панель располагается ниже названия. */
+@media (max-aspect-ratio: 1/1) {
+    .scene {
+        width: min(100vw, 66.66svh);
+        aspect-ratio: 2 / 3;
+        background-position: 54% center;
+    }
+
+    .logo {
+        width: 72%;
+        left: 14%;
+        top: 1%;
+    }
+
+    .mentor {
+        top: auto;
+        bottom: 1%;
+        left: 0;
+        width: 37%;
+    }
+
+    nav {
+        top: 21%;
+        width: 69%;
+        padding: 31% 7% 16%;
+    }
+
+    nav > * {
+        font-size: 5.3cqw;
+    }
+}

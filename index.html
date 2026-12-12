@@ -1,27 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-
-    <!-- Настройки страницы и стили. -->
     <head>
-        <meta charset="UTF-8">
+        <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Python Quest — Главная</title>
-        <link rel="stylesheet" href="style.css"> <!-- Общие стили игры -->
+        <title>Shadow of Refactoring</title>
+        <link rel="stylesheet" href="menu.css">
     </head>
-
-    <!-- Содержимое страницы. -->
     <body>
-        <!-- Приветствие. -->
-        <h1>Python Quest</h1>
-        <p>Твоё приключение начинается здесь.</p>
-        <p>Добро пожаловать в мир магии и программирования</p>
-
-        <!-- Главное меню. -->
-        <div class="menu">
-            <a class="menu-link" href="character.html">Новая игра</a>
-            <button type="button" disabled>Продолжить</button>
-            <button type="button" disabled>Выбор уровня</button>
-            <button type="button" disabled>Настройки</button>
-        </div>
+        <main class="scene">
+            <h1><img class="logo" src="assets/menu/menu-logo.webp" alt="Shadow of Refactoring"></h1>
+            <img class="mentor" src="assets/menu/menu-mentor-plain.webp" alt="Волшебник смотрит на замок">
+            <!-- Отдельные элементы управления поверх металлической панели. -->
+            <nav aria-label="Главное меню">
+                <a href="character.html">Новая игра</a>
+                <button disabled>Продолжить</button>
+                <button disabled>Выбор уровня</button>
+                <button disabled>Настройки</button>
+            </nav>
+        </main>
     </body>
 </html>

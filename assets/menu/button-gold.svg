@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="640" height="144" viewBox="0 0 640 144">
+    <defs>
+        <linearGradient id="frame" x2="0" y2="1">
+            <stop stop-color="#fff1cd"/><stop offset=".09" stop-color="#ffbb39"/>
+            <stop offset=".42" stop-color="#b05c0e"/><stop offset=".52" stop-color="#fff8ba"/>
+            <stop offset=".85" stop-color="#e8961d"/><stop offset="1" stop-color="#ad5312"/>
+        </linearGradient>
+        <linearGradient id="velvet" x2="0" y2="1">
+            <stop stop-color="#240c20"/><stop offset=".22" stop-color="#772043"/>
+            <stop offset=".6" stop-color="#58132e"/><stop offset="1" stop-color="#22091a"/>
+        </linearGradient>
+        <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse">
+            <path d="M0 0h4v4H0zM4 4h4v4H4z" fill="#ffb38a" opacity=".035"/>
+        </pattern>
+        <path id="face" d="M45 15H595L625 45V95L595 125H45L15 95V45Z"/>
+    </defs>
+    <path d="M38 2H602L638 38V106L602 142H38L2 106V38Z" fill="#100b14" stroke="#07030d" stroke-width="4"/>
+    <path d="M40 4H600L636 40V100L600 136H40L4 100V40Z" fill="url(#frame)"/>
+    <use href="#face" fill="url(#velvet)" stroke="#220e1a" stroke-width="6"/>
+    <use href="#face" fill="url(#weave)" stroke="#ffda69" stroke-width="1.5"/>
+    <path d="M8 41L41 8H599L632 41M9 99L41 131H599L631 99" stroke="#fff6ad" stroke-width="2" opacity=".68" fill="none"/>
+    <path d="M42 4v10M598 4v10M42 126v10M598 126v10M4 42h10M626 42h10M4 98h10M626 98h10" stroke="#35212a" stroke-width="3"/>
+</svg>
