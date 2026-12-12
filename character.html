@@ -1,42 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
     <head>
-        <meta charset="UTF-8">
+        <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Выбор персонажа — Shadow of Refactoring</title>
         <link rel="stylesheet" href="character.css">
         <script src="character.js" defer></script>
     </head>
-
     <body>
+        <!-- Вернуться в меню можно до выбора героя. -->
+        <a href="index.html" class="back">В главное меню</a>
+
         <main>
-            <!-- Заголовок экрана выбора. -->
-            <p>✦　Shadow of Refactoring　✦</p>
             <h1>Выбери персонажа</h1>
 
-            <!-- Игрок может выбрать только одного героя. -->
+            <!-- Сохраняем выбор в адресе первого уровня. -->
             <form action="level1.html" autocomplete="off">
                 <div class="cards" role="radiogroup" aria-label="Персонаж">
-                    <!-- Временный портрет мага. -->
-                    <label>
+                    <label class="hero mage">
                         <input type="radio" name="character" value="mage" required>
-                        <img src="mage.svg" alt="">
-                        Маг
+                        <span>Маг</span>
                     </label>
 
-                    <!-- Временный портрет эльфа. -->
-                    <label>
+                    <label class="hero elf">
                         <input type="radio" name="character" value="elf" required>
-                        <img src="elf.svg" alt="">
-                        Эльф-лучник
+                        <span>Эльф-лучник</span>
                     </label>
                 </div>
 
                 <button disabled>Начать приключение</button>
             </form>
-
-            <!-- Возврат без начала игры. -->
-            <a href="index.html">← В главное меню</a>
         </main>
     </body>
 </html>
