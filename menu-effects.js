@@ -11,6 +11,87 @@ let animationId;
 let lastFrame;
 let elapsed = 0;
 
+// Рисуем полосы тумана один раз. В кадре только сдвигаем готовые слои.
+function createMist() {
+    const layer = document.createElement("canvas");
+    layer.width = 360;
+    layer.height = 54;
+    const brush = layer.getContext("2d");
+    brush.scale(1, 0.26);
+
+    // Дублируем края, чтобы при повторении не возникал шов.
+    for (let i = 0; i < 50; i++) {
+        const x = Math.random() * layer.width;
+        const y = 100 + 26 * Math.sin(x / 28) + Math.random() * 40 - 20;
+        const radius = 18 + Math.random() * 42;
+        for (const center of [x - layer.width, x, x + layer.width]) {
+            const cloud = brush.createRadialGradient(center, y, 0, center, y, radius);
+            cloud.addColorStop(0, "rgba(186, 206, 255, 0.18)");
+            cloud.addColorStop(1, "rgba(156, 196, 255, 0)");
+            brush.fillStyle = cloud;
+            brush.fillRect(center - radius, y - radius, radius * 2, radius * 2);
+        }
+    }
+    return layer;
+}
+
+const distantMist = createMist();
+const nearMist = createMist();
+
+// Два слоя движутся в сторону ветра. Ближний слой немного быстрее.
+function drawMist(layer, y, speed, opacity) {
+    const offset = (elapsed * speed) % layer.width;
+    context.globalAlpha = opacity;
+    for (let x = -offset; x < weather.width; x += layer.width) {
+        context.drawImage(layer, x, y);
+    }
+    context.globalAlpha = 1;
+}
+
+// Далёкая молния подсвечивает только облака над горным хребтом.
+let nextFlash = 5 + Math.random() * 3;
+let flashX = 268;
+
+function drawLightning() {
+    const age = elapsed - nextFlash;
+    if (age < 0) {
+        return;
+    }
+    if (age >= 1.1) {
+        nextFlash = elapsed + 16 + Math.random() * 14;
+        flashX = 242 + Math.random() * 53;
+        return;
+    }
+
+    // Свет плавно нарастает и гаснет без повторного мерцания.
+    const strength = Math.min(age / 0.18, 1) * (1 - age / 1.1) ** 2;
+    const x = flashX - (portrait.matches ? 216 : 0);
+    context.save();
+    context.translate(x, 62);
+    context.globalAlpha = strength;
+    const light = context.createRadialGradient(0, 0, 0, 0, 0, 110);
+    light.addColorStop(0, "rgba(206, 226, 255, 0.85)");
+    light.addColorStop(1, "rgba(125, 172, 255, 0)");
+    context.fillStyle = light;
+    context.fillRect(-110, -110, 220, 220);
+
+    // Тонкая развилка в просвете облаков.
+    context.beginPath();
+    context.moveTo(6, -32);
+    context.lineTo(-5, -12);
+    context.lineTo(1, -14);
+    context.lineTo(-12, 8);
+    context.lineTo(-6, 5);
+    context.lineTo(-21, 39);
+    context.moveTo(-6, -2);
+    context.lineTo(6, 6);
+    context.lineTo(10, 18);
+    context.strokeStyle = "#e3faff";
+    context.stroke();
+    context.restore();
+}
+
+
 // Ближние капли длиннее, ярче и быстрее дальних.
 function createDrop() {
     const depth = Math.random();
@@ -102,6 +183,9 @@ function animate(now) {
     const seconds = Math.min(interval / 1000, 0.08);
     elapsed += seconds;
     context.clearRect(0, 0, weather.width, weather.height);
+    drawLightning();
+    drawMist(distantMist, 135, 4, 0.46);
+    drawMist(nearMist, 183, 9, 0.34);
     drawRain(seconds);
     drawMagic();
 }
@@ -118,7 +202,7 @@ function updateAnimation() {
     }
 }
 
-// Игрок может выключить все три эффекта одним нажатием.
+// Игрок может выключить все эффекты одним нажатием.
 effectsButton.addEventListener("click", () => {
     effectsEnabled = !effectsEnabled;
     updateAnimation();
