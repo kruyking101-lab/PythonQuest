@@ -1,11 +1,14 @@
+// Элементы управления и области вывода первого уровня.
 const playerCode = document.getElementById("player-code");  // Поле ввода
 const runButton = document.getElementById("run-code");      // Кнопка запуска
 const checkButton = document.getElementById("check-code");  // Кнопка проверки
 const codeOutput = document.getElementById("code-output");  // Вывод Python
 const gameMessage = document.getElementById("game-message"); // Сообщение игры
 
-let python; // Загружаем один раз и используем повторно
+// Повторно используем загруженный интерпретатор.
+let python;
 
+// Примеры имён с пробелами по краям и без них.
 const tests = [
     { input: "  Крюков  ", output: "Крюков" },
     { input: "   Артур", output: "Артур" },
@@ -14,33 +17,45 @@ const tests = [
     { input: "Гендальф", output: "Гендальф" }
 ];
 
-runButton.addEventListener("click", async function () {
-    runButton.disabled = true;
+// Показываем каждую строку из print() в области вывода.
+function displayLine(line) {
+    codeOutput.textContent += line + "\n";
+}
+
+// Запускаем код игрока и показываем результат или ошибку.
+async function runPlayerCode() {
+    runButton.disabled = true; // Исключаем повторный запуск во время загрузки.
 
     try {
+        // Загружаем Python только при первом запуске или после ошибки загрузки.
         if (!python) {
             codeOutput.textContent = "Загружаем Python…";
+
             if (typeof loadPyodide !== "function") {
-                throw new Error("Python не загрузился. Проверь интернет и обнови страницу.");
+                throw new Error(
+                    "Python не загрузился. Проверь интернет и обнови страницу."
+                );
             }
+
             python = await loadPyodide();
         }
 
+        // Очищаем предыдущий вывод перед выполнением кода.
         codeOutput.textContent = "";
-        python.setStdout({
-            batched: function (line) {
-                codeOutput.textContent += line + "\n"; // Строка из print()
-            }
-        });
-
+        python.setStdout({ batched: displayLine });
         python.runPython(playerCode.value);
     } catch (error) {
         codeOutput.textContent = error.message;
     } finally {
-        runButton.disabled = false;
+        runButton.disabled = false; // Разрешаем запуск даже после ошибки.
     }
-});
+}
 
-checkButton.addEventListener("click", function () {
-    gameMessage.textContent = tests[0].output; // Временная проверка связи с массивом
-});
+// Пока проверка показывает ожидаемый ответ для первого примера.
+function showExampleAnswer() {
+    gameMessage.textContent = tests[0].output;
+}
+
+// Подключаем обработчики кнопок уровня.
+runButton.addEventListener("click", runPlayerCode);
+checkButton.addEventListener("click", showExampleAnswer);

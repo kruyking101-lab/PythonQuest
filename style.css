@@ -1,27 +1,32 @@
+/* Общие цвета и выравнивание текста */
 body {
     background-color: #1a1625;  /* Цвет фона */
     color: #e6b85c;             /* Цвет текста */
     text-align: center;
 }
 
+/* Центрирование групп кнопок */
 .menu,
 .level-buttons {
     display: flex;
     justify-content: center;
 }
 
+/* Вертикальное меню */
 .menu {
     flex-direction: column;
     align-items: center;
     gap: 25px;
 }
 
+/* Кнопки первого уровня */
 .level-buttons {
     flex-wrap: wrap;            /* На узком экране кнопки переносятся */
     gap: 20px;
     margin-top: 16px;
 }
 
+/* Общий вид кнопок и ссылки новой игры */
 button,
 .menu-link {
     box-sizing: border-box;
@@ -40,26 +45,31 @@ button,
     cursor: pointer;
 }
 
+/* Подсветка при наведении */
 button:not(:disabled):hover,
 .menu-link:hover {
     background-color: #493458;
     color: #ffffff;
 }
 
+/* Недоступные действия */
 button:disabled {
     opacity: 0.6;
     cursor: default;
 }
 
+/* Ширина редактора на узких экранах */
 textarea {
     box-sizing: border-box;
     max-width: 100%;
 }
 
+/* Цвет ссылок */
 a {
     color: #e6b85c;
 }
 
+/* Перенос строк в выводе Python */
 #code-output {
     white-space: pre-wrap;      /* Длинные строки вывода помещаются на экране */
     overflow-wrap: anywhere;

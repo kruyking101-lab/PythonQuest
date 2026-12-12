@@ -1,29 +1,41 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ворота крепости</title>
-    <link rel="stylesheet" href="style.css"> <!-- Общие стили игры -->
-</head>
-<body>
-    <h1>Ворота крепости</h1>
-    <p>Стражник протягивает тебе пропуск.</p>
-    <p>«Имя записано неверно. Исправишь — пропущу».</p>
-    <pre><code>name = "  Крюков  "</code></pre> <!-- Запись в пропуске -->
 
-    <p><label for="player-code">Твой код на Python</label></p>
-    <textarea id="player-code" rows="4" cols="40" spellcheck="false"></textarea>
+    <!-- Настройки страницы и стили. -->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Ворота крепости</title>
+        <link rel="stylesheet" href="style.css"> <!-- Общие стили игры -->
+    </head>
 
-    <div class="level-buttons"> <!-- Кнопки уровня -->
-        <button type="button" id="run-code">Запустить</button>
-        <button type="button" id="check-code">Проверить решение</button>
-    </div>
-    <pre id="code-output" aria-live="polite"></pre> <!-- Вывод Python -->
-    <p id="game-message" aria-live="polite"></p> <!-- Сообщение игры -->
-    <p><a href="index.html">Вернуться в меню</a></p>
+    <!-- Содержимое страницы. -->
+    <body>
+        <!-- Условие задания. -->
+        <h1>Ворота крепости</h1>
+        <p>Стражник протягивает тебе пропуск.</p>
+        <p>«Имя записано неверно. Исправишь — пропущу».</p>
+        <pre><code>name = "  Крюков  "</code></pre> <!-- Запись в пропуске -->
 
-    <script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
-    <script src="level1.js"></script> <!-- Логика первого уровня -->
-</body>
+        <!-- Редактор решения. -->
+        <p><label for="player-code">Твой код на Python</label></p>
+        <textarea id="player-code" rows="4" cols="40" spellcheck="false"></textarea>
+
+        <!-- Запуск и проверка кода. -->
+        <div class="level-buttons">
+            <button type="button" id="run-code">Запустить</button>
+            <button type="button" id="check-code">Проверить решение</button>
+        </div>
+
+        <!-- Результат запуска и ответ игры. -->
+        <pre id="code-output" aria-live="polite"></pre> <!-- Вывод Python -->
+        <p id="game-message" aria-live="polite"></p> <!-- Сообщение игры -->
+
+        <!-- Возврат в главное меню. -->
+        <p><a href="index.html">Вернуться в меню</a></p>
+
+        <!-- Загружаем Pyodide перед логикой уровня. -->
+        <script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+        <script src="level1.js"></script> <!-- Логика первого уровня -->
+    </body>
 </html>
