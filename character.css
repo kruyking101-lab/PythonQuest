@@ -251,3 +251,31 @@ button:enabled:hover {
         font-size: 25px;
     }
 }
+
+/* Слой движущейся ткани и волос лежит под подписью и кнопкой выбора. */
+.hero canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    image-rendering: pixelated;
+    mask-image: linear-gradient(black 66%, transparent 85%);
+    transition: filter .3s;
+}
+
+@media (hover: hover) {
+    .hero:hover canvas {
+        filter: brightness(1.22);
+    }
+}
+
+.hero:has(:checked) canvas {
+    filter: brightness(1.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero canvas {
+        display: none;
+    }
+}
