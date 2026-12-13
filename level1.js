@@ -8,9 +8,21 @@ const gameMessage = document.getElementById("game-message"); // Сообщени
 // Повторно используем загруженный интерпретатор.
 let python;
 
+// Текст пропуска и первый пример всегда используют одно и то же имя.
+const params = new URLSearchParams(location.search);
+const chosenName = normalizeHeroName(params.get("name"));
+const heroName = chosenName || "Крюков";
+const heroClass = params.get("character") === "elf" ? "эльф-лучник" : "маг";
+const passName = `  ${heroName}  `;
+document.querySelector("#pass").textContent = `name = "${passName}"`;
+if (chosenName) {
+    document.querySelector("#guard").textContent =
+        `«Ты и есть ${heroClass} ${heroName}?» Стражник протягивает тебе пропуск.`;
+}
+
 // Примеры имён с пробелами по краям и без них.
 const tests = [
-    { input: "  Крюков  ", output: "Крюков" },
+    { input: passName, output: heroName },
     { input: "   Артур", output: "Артур" },
     { input: "Мерлин   ", output: "Мерлин" },
     { input: "  Красный Дракон  ", output: "Красный Дракон" },
