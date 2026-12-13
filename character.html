@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Выбор персонажа — Shadow of Refactoring</title>
         <link rel="stylesheet" href="character.css">
+        <script src="hero-name.js" defer></script>
         <script src="character.js" defer></script>
         <script src="portraits.js" defer></script>
     </head>
@@ -30,7 +31,15 @@
                 </div>
 
                 <p id="story" aria-live="polite">Выбери героя, чтобы узнать его историю.</p>
-                <button disabled>Начать приключение</button>
+                <button type="button" id="next" disabled>Дать имя</button>
+                <section id="naming" hidden>
+                    <label for="hero-name">Имя героя</label>
+                    <input id="hero-name" name="name" disabled required
+                           placeholder="Например, Арден" spellcheck="false"
+                           aria-describedby="hint" enterkeyhint="go">
+                    <p id="hint" aria-live="polite">До 20 символов. Кириллица или латиница.</p>
+                    <button id="start" disabled>Начать приключение</button>
+                </section>
             </form>
         </main>
     </body>
