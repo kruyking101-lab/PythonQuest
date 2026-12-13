@@ -13,9 +13,9 @@
     <body>
         <!-- Условие задания. -->
         <h1>Ворота крепости</h1>
-        <p>Стражник протягивает тебе пропуск.</p>
+        <p id="guard">Стражник протягивает тебе пропуск.</p>
         <p>«Имя записано неверно. Исправишь — пропущу».</p>
-        <pre><code>name = "  Крюков  "</code></pre> <!-- Запись в пропуске -->
+        <pre style="white-space: pre-wrap; overflow-wrap: anywhere"><code id="pass">name = "  Крюков  "</code></pre> <!-- Запись в пропуске -->
 
         <!-- Редактор решения. -->
         <p><label for="player-code">Твой код на Python</label></p>
@@ -35,6 +35,7 @@
         <p><a href="index.html">Вернуться в меню</a></p>
 
         <!-- Загружаем Pyodide перед логикой уровня. -->
+        <script src="hero-name.js"></script>
         <script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
         <script src="level1.js"></script> <!-- Логика первого уровня -->
     </body>
