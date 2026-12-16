@@ -1,0 +1,12 @@
+.portrait{display:block;width:clamp(105px,min(12vw,20vh),258px);cursor:pointer}
+.portrait:hover,.portrait:focus-visible{filter:brightness(1.15)}
+#portrait{image-rendering:auto;background:radial-gradient(ellipse at 70% 40%,#9d5835,#361f2d 58%,#110c17)}
+#view{inset:0;width:100%;height:100%;object-fit:cover;cursor:default;touch-action:auto}
+.place{left:auto;right:13px;top:13px}
+#settings .buttons{flex-wrap:wrap;margin:15px auto}
+#settings .buttons button:last-child{width:auto}
+#tale{min-height:2.5em}
+#part{letter-spacing:1px}
+@media(max-width:930px){.portrait{width:90px}article.frame{padding:16px}#tale{font-size:15px}#task{font-size:14px}#part{display:none}}
+@media(max-width:760px){#world{grid-template-rows:clamp(195px,63vw,410px) auto}.portrait{width:25vw;max-width:145px}article.frame{gap:7px;padding:16px 13px}#mission{font-size:19px}#tip{font-size:12px;min-height:20px;padding:1px 4px}.place{top:7px;right:7px}#task{padding:9px 12px}#tale{min-height:3.75em}#tip{position:absolute;right:23px;bottom:11px}article.frame{padding-bottom:33px}}
+@media(min-width:761px) and (max-aspect-ratio:6/5){#world{grid-template-rows:min(42vw,60vh) auto;align-content:center}}

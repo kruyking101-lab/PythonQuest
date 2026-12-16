@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Восьмая тень · Shadow of Refactoring</title><style>STYLE</style>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 48 52"><path d="M24 1 44 14 39 38 24 51 9 38 4 14Z M4 14 24 22 44 14 M24 1V51 M9 38 24 22 39 38" stroke="#ba8b45" fill="none"/><path d="m24 7 10 16-10 21-10-21Z" fill="#287c81" stroke="#f8d07d"/><path d="M24 8 14 23 24 19 34 23ZM24 19v24L14 23Z" fill="#86f7df"/></svg><div>Shadow <em>of</em> Refactoring<small></small></div></div>
+<div class="title">Восьмая тень</div>
+<nav><button id="book"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Книга знаний</button><button id="menu"><span>☰</span> Меню</button></nav>
+</header>
+<main>
+<section id="world">
+<div id="mapBox" class="frame"><canvas id="view" tabindex="0" aria-label="Карта деревни"></canvas>
+<div id="hud">
+<div class="strip place"><button id="journal">☷ &nbsp; Журнал</button><button id="map">Карта</button></div>
+<div class="strip zoom"><button id="minus">−</button><button id="percent">300%</button><button id="plus">+</button></div>
+<div class="strip faces"><button id="a">Маг</button><button id="b">Эльф</button></div>
+<div class="mini"><canvas id="mini" width="384" height="216" title="Перейти по карте"></canvas></div>
+<button id="inspect" hidden></button><button id="skip" hidden>Пропустить путь · Enter</button><div id="notice" hidden></div></div>
+<button id="restore" hidden>Панель</button><span id="hint" hidden></span></div>
+<article class="frame"><div class="portrait"><canvas id="portrait" width="84" height="103"></canvas></div>
+<div class="text"><div class="row"><small id="part"></small><button id="tip">Подсказка</button></div>
+<h1 id="mission"></h1><p id="tale"></p><p id="task"></p></div></article>
+</section>
+<aside class="frame">
+<div class="row label"><h2><span class="gem">◆</span> Код на Python</h2><button id="reset" aria-label="Сбросить код" title="Вернуть исходный код">↺</button></div>
+<div class="editor"><pre id="numbers"></pre><pre id="colour" aria-hidden="true"></pre><textarea id="code" wrap="off" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="Редактор Python"></textarea></div>
+<div class="actions"><button id="run"><span>▶</span> Запустить</button><button class="gold" id="check">Проверить решение</button></div>
+<div class="row label out"><h2><span class="gem">◆</span> Вывод</h2><button id="erase" title="Очистить вывод" aria-label="Очистить вывод">×</button></div>
+<div id="console"><pre id="output" aria-live="polite">Здесь появится результат print()</pre><div id="result" role="status" hidden></div><button id="next" class="gold" hidden>Дальше →</button></div>
+<div class="row status"><span id="runtime">Загрузка Python…</span><span>Ctrl + Enter · запуск</span></div>
+</aside>
+</main>
+<dialog id="settings"><form method="dialog"><button class="cross">×</button></form><h2>Меню</h2>
+<small>Время суток</small>WEATHER
+<div class="buttons"><button id="roads">Дороги</button><button id="hide">Скрыть панель карты</button><button id="full">Полный экран</button><button id="help">Управление</button></div>
+</dialog>
+DIALOGS
+<dialog id="read"><form method="dialog"><button class="cross">×</button></form><small>Книга знаний</small><h2 id="concept"></h2><p id="explain"></p><pre id="example"></pre><p id="tipText"></p><button class="gold" id="backCode">Вернуться к коду</button></dialog>
+<dialog id="confirm"><h2>Вернуть исходный код?</h2><p>Твои правки в текущем задании будут потеряны.</p><form method="dialog" class="buttons"><button>Отмена</button><button id="revert">Сбросить</button></form></dialog>

@@ -1,0 +1,80 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Последний оплот · Атлас поселения</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 20%,#192732,#0b1119 63%);color:#fff0d5;min-height:100vh;font:16px Georgia,serif}main{width:min(1640px,96%);margin:auto;padding:24px 0}header,.line,nav,footer,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:0 0 20px;border-bottom:1px solid #93744a}h1,h2,p{margin:0}h1{font-size:clamp(26px,2.7vw,48px);font-weight:normal;letter-spacing:.02em}h2{font-size:clamp(23px,2vw,34px);font-weight:normal;color:#ffdc98;margin:9px 0 14px}small,.eyebrow,#bearing{font:600 11px/1.5 system-ui;letter-spacing:2px;text-transform:uppercase;color:#d8b47b}.eyebrow{color:#85d7ce;margin-bottom:4px}.switch{gap:4px;background:#080e15;padding:4px;border:1px solid #4f4c40;border-radius:6px}button{color:#e2d4ba;font:600 14px Georgia;cursor:pointer;border:1px solid transparent;background:transparent;padding:10px 14px;border-radius:4px}button:hover,button:focus-visible{color:white;border-color:#ffda95}button[aria-pressed=true],.next{background:linear-gradient(#394452,#1a222e);box-shadow:inset 0 1px #c6b89a4a,0 2px 5px #060b0f;border-color:#b9935a;color:#ffdc96}nav{padding:15px 0}#bearing{color:#bdc9d2;letter-spacing:1px}#labels{border-color:#475360;font:13px system-ui;padding:7px 11px}.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,24vw,370px);gap:18px;align-items:start}
+#map{position:relative;border:2px solid #ac8854;box-shadow:0 0 0 4px #080c11,0 10px 35px #02040888;background:#0a1119;isolation:isolate}img{width:100%;display:block}#map svg,#pins{position:absolute;inset:0;width:100%;height:100%}#map:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 25px #070b0eaa;pointer-events:none}#map svg{pointer-events:none}.route{stroke:#fbe7a0;stroke-width:4;stroke-dasharray:6 9;stroke-linecap:round;fill:none;filter:drop-shadow(0 1px 3px black)}.shadow{stroke:#161721ba;stroke-width:8;fill:none}.pin{position:absolute;transform:translate(-50%,-50%);display:flex;gap:5px;align-items:center;padding:4px 9px 4px 4px;background:#101724ed;color:#ffe5ac;border:1px solid #b48e57;box-shadow:0 2px 6px #000b;white-space:nowrap;border-radius:22px;font-size:clamp(12px,1vw,17px)}.pin i{font:700 12px/22px system-ui;background:#4b3840;border-radius:50%;width:22px;height:22px;color:#ffdf9d}.pin[aria-pressed=true]{background:#103b43;border:2px solid #8cf9e5;color:white;z-index:2;box-shadow:0 0 16px #39f3dc88}.pin[aria-pressed=true] i{background:#88e4ce;color:#092929}.pin:hover{z-index:3;filter:brightness(1.3)}.minimal .pin span{display:none}.minimal .pin{padding:2px}
+aside,.notes{border:1px solid #655844;background:linear-gradient(145deg,#1b2731,#101722);padding:clamp(16px,1.6vw,26px);box-shadow:inset 0 0 0 4px #0c141e}#info,#viewpoint,.notes p{color:#dedad0;line-height:1.45;font-size:clamp(15px,1.19vw,20px)}#viewpoint{border-top:1px solid #4b4f51;padding-top:14px;margin-top:15px;font-size:15px;color:#a4d9d3}.jump{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:20px}.jump button{text-align:left;font:13px system-ui;padding:7px 4px;border:1px solid #46515b}.jump button b{color:#ddb97e;margin:0 5px}footer{margin:20px 0 14px;justify-content:flex-start;flex-wrap:wrap}footer button{border:1px solid #615742}#step{margin-left:auto}.notes{margin-top:12px;padding:15px 18px}.notes p{font-size:15px;margin-top:5px}.notes small{color:#f1bc74}
+[hidden]{display:none!important}
+@media(max-width:1000px){.layout{display:block}aside{margin-top:15px}.jump{grid-template-columns:repeat(4,1fr)}.pin span{display:none}.pin{padding:2px}header{flex-wrap:wrap}main{width:94%}}
+@media(max-width:620px){main{padding:12px 0}.switch{width:100%}.switch button{flex:1;padding:9px 3px}.jump{grid-template-columns:1fr 1fr}#bearing{font-size:10px;letter-spacing:.4px}#labels{white-space:nowrap}footer{gap:5px;margin-top:13px}footer button{font-size:13px;padding:8px}#step{order:-1;width:100%;margin-bottom:3px}nav{padding:9px 0}header{padding-bottom:10px}.pin{padding:1px}.pin i{font-size:11px;width:21px;height:21px;line-height:21px}h2{margin:4px 0 9px}.notes{margin:9px 0}#viewpoint{margin-top:9px;padding-top:9px}.jump{margin-top:12px}}
+</style>
+<body><main><header><div><div class="eyebrow">Shadow of Refactoring &nbsp; / &nbsp; Эскиз карты</div><h1>Последний оплот</h1></div>
+<div class="switch"><button id="outer">За стеной</button><button id="inner">Поселение</button></div></header>
+<nav><div id="bearing"></div><button id="labels">Скрыть метки</button></nav>
+<div class="layout"><section>
+<div id="map"><img id="town" src="data:image/png;base64,INNER_PNG" alt="Старая панорама поселения с площади"><img hidden id="gate" src="data:image/png;base64,OUTER_PNG" alt="Внешняя сторона ворот из версии 0.1.0">
+<svg id="paths" viewBox="0 0 1060 597" preserveAspectRatio="none"><path class="shadow" d="M161 202 Q345 222 326 288 L366 337 309 357 M366 337 Q432 362 482 345 L555 335 Q478 368 449 412 L449 471 488 491"/><path class="route" d="M161 202 Q345 222 326 288 L366 337 309 357 M366 337 Q432 362 482 345 L555 335 Q478 368 449 412 L449 471 488 491"/></svg>
+<div id="pins"></div></div>
+<footer><small id="step"></small><button id="prev">‹ Назад</button><button class="next" id="next">Дальше ›</button><button id="trace">Скрыть путь</button></footer>
+<div class="notes"><small>Что нужно согласовать</small><p id="warning"></p></div></section>
+<aside><div aria-live="polite"><small id="type"></small><h2 id="name"></h2><p id="info"></p><p id="viewpoint"></p></div><div id="list" class="jump"></div></aside></div>
+</main>
+<script>
+const $=s=>document.getElementById(s);
+const town=[
+ [15,27,'Ворота','Пролог · 01','Единственный вход в поселение. Дорога огибает кузницу и спускается к колодцу. Предлагаю считать верх панорамы севером.','Вид изнутри на север. Кузница ближе к нам, за воротами начинается лесная дорога.'],
+ [16,49,'Кузница','Пролог · 02 и 03','Первый поворот от ворот. Здесь герой зажигает лампу двумя командами print(), затем отвечает на старое послание.','Для сцены у горна оставляем ворота в глубине слева. С порога виден дальний склон справа.'],
+ [46,50,'Площадь','Ориентир · колодец','У колодца расходятся дороги к таверне, складу и мельнице. Площадь можно пересечь автоматически без отдельного задания.','Если смотреть на север от колодца, таверна прямо впереди, кузница слева, мельница справа.'],
+ [58,69,'Склад','Глава I · Пепел империи','После ответа из столицы мельник просит пересчитать хлеб. На рассвете игрок выбирает склад одним нажатием.','Повреждённая крыша и мешки у входа помогают узнать здание. Мост остаётся справа.'],
+ [48,26,'Таверна','Совет поселения','Дом за колодцем с тёплыми окнами. Здесь удобно обсуждать экспедицию и распределение запасов.','Из двери таверны видны колодец и склад за ним.'],
+ [81,48,'Мельница','Механизмы','Вода приходит с водопада в правом верхнем углу, проходит мимо колеса и под мостом.','Колесо остаётся на берегу со стороны поселения. Река уходит к нижнему правому краю.'],
+ [75,24,'Библиотека','Руины','Арки между таверной и водопадом. Здесь можно искать имперские записи и постепенно восстанавливать архив.','За библиотекой на холме видна крепость.'],
+ [26,73,'Дом травницы','Будущая лечебница','Дом с огородом внизу слева. Тихая сторона площади, к югу от кузницы.','Грядки перед домом, дорога к складу справа.'],
+ [79,84,'Участок','Резерв под лавку','Старый фундамент у дороги к мосту. Пока оставляем его свободным для будущего строительства.','Мельница выше по реке. Склад слева от участка.'],
+ [79,12,'Крепость','Дальний ориентир','Предлагаю считать дальние башни одной крепостью на восточном хребте. Её сигнальный огонь отвечает кузнице.','Из деревни смотрим на север. Восток справа. Огонёк отмечает направление, а не вторые ворота деревни.']
+];
+const outer=[
+ [57,37,'Ворота','Пролог · 01','У этой арки герой встречает стражника. Сохраняем дубовые створки, железные полосы, кольца и оба фонаря.','Подход с севера. Смотрим на юг, поэтому восток слева.'],
+ [87,58,'Камень >>>','Первая команда','Камень стоит снаружи справа от входящего. После команды print() открываются эти же створки.','На обратном плане камень остаётся снаружи за стеной. Ещё одна руна во дворе не нужна.'],
+ [15,21,'Крепость','Дальний ориентир','Та же крепость на восточном хребте. Её башни помогают узнать местность по обе стороны стены.','Сейчас слева. После разворота камеры из поселения крепость окажется справа.'],
+ [89,35,'Караулка','Предложение','Окно у правого края можно закрепить за старой караулкой, о которой говорит стражник.','Пристройка у стены. Таверна стоит отдельно внутри поселения.']
+];
+const route=[[false,0],[false,1],[true,0],[true,1],[true,2],[true,3]];
+let inside=true,index=0,labels=true,trace=true;
+function pick(side,n){
+ inside=side;index=n;
+ const places=side?town:outer;
+ $('town').hidden=!side;$('gate').hidden=side;
+ $('paths').style.display=side&&trace?'block':'none';
+ $('trace').hidden=!side;
+ $('inner').setAttribute('aria-pressed',side);$('outer').setAttribute('aria-pressed',!side);
+ $('bearing').textContent=side?'Вид на север  ·  Рассвет  ·  Эскиз':'Вид на юг  ·  Ночь  ·  Ворота 0.1.0';
+ $('warning').textContent=side?'На старой панораме справа от арки виден лишний камень. Предлагаю убрать его и сохранить наружный камень >>>. На внутренней стороне ворот нужно согласовать металлические полосы и форму арки.':'Снаружи сохраняем вид из игры. Внутренний двор пока показан на прежнем эскизе. Обе точки обзора связаны одним проходом.';
+ $('pins').hidden=!labels;
+ $('pins').replaceChildren();$('list').replaceChildren();
+ places.forEach(([x,y,title],i)=>{
+  for(const target of ['pins','list']){
+   const b=document.createElement('button');
+   b.setAttribute('aria-label',title);b.setAttribute('aria-pressed',i===n);
+   b.onclick=()=>{pick(side,i);$(target).children[i].focus({preventScroll:true})};
+   if(target==='pins'){
+    b.className='pin';b.style.left=x+'%';b.style.top=y+'%';b.innerHTML='<i>'+(i+1)+'</i><span>'+title+'</span>';
+   }else b.innerHTML='<b>'+(i+1)+'</b>'+title;
+   $(target).append(b)
+  }
+ });
+ const [,,title,tag,info,view]=places[n];
+ $('type').textContent=tag;$('name').textContent=title;$('info').textContent=info;$('viewpoint').textContent=view;
+ const k=route.findIndex(([v,i])=>side===v&&n===i);
+ $('step').textContent=k<0?'Обзор поселения':'Путь героя  ·  '+(k+1)+' / 6';
+ $('next').textContent=k===5||k===-1?'К началу пути':'Дальше ›';
+ $('prev').hidden=k<=0;
+ $('next').onclick=()=>pick(...route[(k+1)%route.length]);
+ $('prev').onclick=()=>pick(...route[k-1]);
+}
+$('outer').onclick=()=>pick(false,inside&&index===9?2:0);
+$('inner').onclick=()=>pick(true,!inside&&index===2?9:0);
+$('labels').onclick=()=>{labels=!labels;$('pins').hidden=!labels;$('labels').textContent=labels?'Скрыть метки':'Показать метки'};
+$('trace').onclick=()=>{trace=!trace;$('trace').textContent=trace?'Скрыть путь':'Показать путь';pick(inside,index)};
+pick(true,0);
+</script></body></html>

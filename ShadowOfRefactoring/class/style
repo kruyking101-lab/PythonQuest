@@ -1,0 +1,67 @@
+*{box-sizing:border-box}body{margin:0;color:#e9dfc9;background:radial-gradient(ellipse at top,#273043,#0c101c 65%);height:100dvh;font:16px/1.45 system-ui;--gold:#ffda8d;--teal:#7ce6ce;--line:#946c39;--ink:#0c101e;--gap:clamp(10px,1vw,22px);display:flex;flex-direction:column}
+[hidden]{display:none!important}
+header,.row,nav,.brand,button,.buttons,.strip,#clock,#sky{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{background:linear-gradient(#202635,#111521);box-shadow:0 3px 12px #000b,inset 0 -4px 0 #090b13,inset 0 -5px 0 #916737;border-bottom:1px solid #d6a757;padding:10px 1.5vw;position:relative}
+.brand,.title,h1,h2,.gold{font-family:Georgia,serif;color:var(--gold);text-shadow:0 2px 3px #000}
+.brand{font-size:clamp(18px,1.6vw,32px);line-height:1.16;gap:12px;font-weight:bold}.brand em{font-size:.77em}.brand small{font-size:9px;margin-top:5px;color:#c3b294;letter-spacing:2.6px}
+.brand svg{height:46px}.title{font-size:clamp(20px,1.9vw,36px);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}.title span{color:#bd8a42;font-size:.55em;vertical-align:middle;margin:0 12px}
+button{color:#f4dfb2;font:inherit;cursor:pointer;background:linear-gradient(#2c3040,#191e2b);border:1px solid #9a7646;box-shadow:inset 0 0 0 2px #121520,0 1px 3px #0008;min-height:36px;border-radius:4px;padding:6px 13px;gap:9px;justify-content:center;white-space:nowrap;touch-action:manipulation}
+button:hover{filter:brightness(1.23)}button:focus-visible,canvas:focus-visible{outline:2px solid var(--teal);outline-offset:-3px}button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true]{color:var(--gold);background:#563850;box-shadow:inset 0 0 0 2px #241725;border-color:#ffc869}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+nav{gap:10px}nav button{font:17px Georgia;min-height:40px}
+main{flex:1;min-height:0;display:grid;grid-template-columns: minmax(0,1.31fr) minmax(420px,1fr);padding:var(--gap);gap:var(--gap)}
+#world{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
+.frame,dialog{border:1px solid #bc9254;box-shadow:0 0 0 2px #080c15, inset 0 0 0 3px #10101b,inset 0 0 0 4px #62472d,0 5px 18px #0008;border-radius:7px;position:relative;background:linear-gradient(130deg,#232939,#141724 68%)}
+.frame:before,.frame:after{content:'';position:absolute;z-index:3;pointer-events:none;inset:2px;background:linear-gradient(135deg,#ffd588 0,#996122 9px,transparent 10px) top left,linear-gradient(315deg,#ffd588 0,#996122 9px,transparent 10px) bottom right;background-size:20px 20px;background-repeat:no-repeat}
+.frame:after{transform:scaleX(-1)}
+#mapBox{overflow:hidden;background:#0d1218}
+#view{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);cursor:crosshair;touch-action:none}
+.strip,.mini,#inspect,#restore,#skip,#notice{position:absolute;background:#111520ed;border:1px solid #b28a50;box-shadow:0 2px 10px #0008;border-radius:5px;padding:3px;font-size:14px}
+.strip button,.label button,#tip{background:none;box-shadow:none;border:0;min-height:29px;font-size:14px;padding:4px 10px}
+.strip button:hover,.label button:hover,#tip:hover{background:#ffffff12}.strip button[aria-pressed=true]{background:#68412c;color:#ffe0a6}
+.place{left:16px;top:16px}.zoom,#restore{right:16px;top:16px}.faces{left:16px;bottom:16px}.mini{bottom:16px;right:16px}#mini{width:clamp(108px,10vw,194px);display:block;cursor:pointer}
+#inspect,#skip,#notice{bottom:16px;left:50%;transform:translateX(-50%);padding:6px 12px}#notice{bottom:auto;top:70px}
+article.frame{display:flex;align-items:center;padding:clamp(16px,1.4vw,32px);background:radial-gradient(ellipse at 18% 0%,#482538,#221828 76%);gap:1.55vw}
+.portrait{background:radial-gradient(#9d7657,#381f30 76%);border:2px solid #cc9950;box-shadow:0 0 0 3px #140f18,0 0 0 4px #906638;overflow:hidden;border-radius:46% 46% 7px 7px;flex:none;width:clamp(72px,7vw,128px)}
+#portrait{display:block;width:100%;image-rendering:pixelated}.text{flex:1}
+small{font:700 11px system-ui;letter-spacing:1.6px;text-transform:uppercase;color:#ddb878}
+#tip{color:var(--teal);padding:0 2px;min-height:20px}
+h1,h2,p,pre{margin:0}h1{font-size:clamp(23px,1.8vw,36px);line-height:1.2;margin:5px 0 8px}article p{font-size:clamp(15px,1.11vw,22px)}
+#task{margin-top:8px;color:#fff4d5;font-weight:550}
+aside{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(110px,1.7fr) auto auto minmax(112px,1fr) auto;gap:12px;padding:clamp(16px,1.35vw,30px)}
+h2{font-size:clamp(21px,1.6vw,30px)}.gem{color:var(--teal);font-size:.68em;text-shadow:0 0 10px #29d8b280;vertical-align:2px;margin-right:5px}
+.label button{color:#cec4b5}
+.editor,#console,#example,#notes{background:linear-gradient(125deg,#0d1121,#101325);border:1px solid #524d51;border-radius:5px;box-shadow:inset 0 3px 10px #0006}
+.editor{position:relative;overflow:hidden;--pad:clamp(14px,1.2vw,26px);--cw:3em;font:clamp(17px,1.32vw,26px)/1.65 'DejaVu Sans Mono',monospace}
+.editor:focus-within{border-color:#a7804d}
+.editor pre,textarea{position:absolute;inset:0;padding:var(--pad) 12px var(--pad) var(--cw);font:inherit;white-space:pre;tab-size:4;overflow:hidden;pointer-events:none;font-variant-ligatures:none}
+#numbers{width:2.3em;padding-left:0;padding-right:.6em;text-align:right;color:#858699;background:#191c2d;border-right:1px solid #2d3042}
+textarea{background:transparent;color:transparent;caret-color:#fff;pointer-events:auto;resize:none;outline:0;border:0;overflow:auto;white-space:pre}
+textarea::selection{background:#5073b16b;color:transparent}
+#colour{color:#d8e4f6}.str{color:#ffda8f}.var{color:#84d5fd}.fn{color:#d0a1ff}.num{color:#83e5c4}.comment{color:#929aaf}
+.actions{display:grid;grid-template-columns:1fr 1.52fr;gap:10px}
+.actions button,.gold{min-height:46px;font:700 clamp(16px,1.25vw,23px) Georgia}
+#run span{color:var(--teal)}
+.gold{background:linear-gradient(#733446,#491c32);border:1px solid #f1bd61;box-shadow:inset 0 0 0 2px #341220,inset 0 0 0 3px #ad7541,0 1px 5px #090711}
+#console{overflow:auto;padding:16px}#output,#example,#notes{font:clamp(16px,1.16vw,22px)/1.5 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--teal)}
+#result{color:#ffe0a1;margin:9px 0;font-size:15px}#output.error{color:#ffa395}#output.empty{color:#979eb1;font-size:15px}
+#next{font-size:16px;min-height:37px}.status{font-size:13px;color:#b1b5c5}.status span:first-child{color:var(--teal)}
+dialog{background:#1b1f2c;color:#efe9da;max-width:min(94vw,540px);width:95%;padding:28px;max-height:88dvh}
+dialog::backdrop{background:#040713b5}dialog h2{margin-bottom:14px}dialog p{margin:12px 0}dialog small{display:block;margin:14px 0 8px}
+dialog pre,#notes{padding:14px;margin:12px 0}#notes:empty{display:none}.buttons,#sky,#clock{gap:6px;flex-wrap:wrap;margin:10px 0}#options{display:grid;gap:7px}
+.cross,#dismiss{position:absolute;right:14px;top:12px;font-size:22px;border:none;background:none;box-shadow:none}
+@media(max-width:1100px){.portrait{display:none}.mini{bottom:65px}#inspect,#skip{left:auto;right:15px;transform:none}.title{font-size:18px}.title span{display:none}.brand small{font-size:8px}.brand{gap:6px}nav button{font-size:15px}aside{gap:7px}}
+@media(max-width:900px){.title{display:none}main{grid-template-columns:1fr 1.1fr}.actions button{font-size:15px;padding:4px}.status span+span{display:none}.strip button{padding:3px 6px}}
+@media(max-width:760px){body{height:auto}header{padding:9px}.brand{font-size:16px}.brand svg{height:32px}.brand small,nav svg{display:none}nav button{padding:5px 8px;font-size:14px}main{display:flex;flex-direction:column}#world{grid-template-rows:clamp(230px,36vh,380px) auto}.mini{display:none}aside{min-height:550px}.editor{font-size:16px}#mapBox #inspect{font-size:12px}#clock button{padding:5px 9px}}
+@media(max-width:420px){.brand{font-size:14px;max-width:119px}.brand svg{display:none}nav{gap:5px}.place,.faces{left:10px}.zoom{right:10px}.place,.zoom{top:10px}.strip button{font-size:12px}}
+@media(max-height:610px) and (min-width:761px){body{min-height:610px}}
+@media(min-width:761px){.brand small{display:block}}
+body{font-family:Arial,'DejaVu Sans',sans-serif}small{font-family:Arial,'DejaVu Sans',sans-serif}
+#run span{font-size:0}#run span:after{content:'';display:block;border:7px solid transparent;border-left:12px solid #67e9ce;border-right:0}
+#result{white-space:pre-wrap;overflow-wrap:anywhere}
+#console{scrollbar-color:#776752 #111526}
+#colour{padding-right:30px}
+#clock,#sky{font-size:14px}#sky button{padding:6px 9px}
+@media(min-width:1101px) and (max-width:1280px){.mini{width:128px}#mini{width:100%}#inspect{font-size:13px}}
