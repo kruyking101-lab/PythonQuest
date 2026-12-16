@@ -1,0 +1,5 @@
+const fs=require('fs'), read=p=>fs.readFileSync(p,'utf8')
+fs.writeFileSync('Last-Outpost.html',read('outpost/index.html')
+.replace('VILLAGE_IMAGE',()=>fs.readFileSync('generated_images/exec-9e3c69c2-5e70-4c7d-a795-9fa3afe60c63.png').toString('base64'))
+.replace('WORKER_JS',()=>read('/tmp/pyworker.js').replace(/<\/script/gi,'<\\/script'))
++'<!-- Python / Pyodide licenses\n'+read('class/py/license.txt')+read('class/py/python.txt')+'-->')

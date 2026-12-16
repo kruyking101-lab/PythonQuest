@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Последний оплот • Shadow of Refactoring</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e17;color:#fff1d8;font:17px Georgia,serif}button,select{font:inherit;color:inherit;cursor:pointer;background:linear-gradient(#394050,#1e2230 43%,#101521 52%,#262737);border:1px solid #be9054;border-radius:5px;padding:9px 14px;box-shadow:inset 0 0 0 2px #101019,inset 0 0 0 3px #77644b,0 3px 5px #0009;text-shadow:1px 2px #101014}
+button:hover,button:focus-visible{filter:brightness(1.35);outline:1px solid #ffdc84}button:disabled{filter:grayscale(.9);opacity:.6;cursor:wait}button.main{background:linear-gradient(#8f3741,#591725 49%,#411120 51%,#772631);color:#ffdf95;border:2px solid #eca74e;font-weight:bold}
+header,footer{display:flex;align-items:center;gap:12px;padding:8px 1.4vw;background:linear-gradient(115deg,#232a39,#10131f,#242837);z-index:4;position:relative;border-bottom:2px ridge #bc8d55;box-shadow:0 3px 15px #000a}header{min-height:65px}header strong,h1,h2{color:#ffd78a;margin:0;text-shadow:0 2px #000}header strong{font-size:clamp(16px,1.65vw,30px)}small,.label{font:12px/1.5 system-ui;letter-spacing:1px;color:#d3b78e}#stocks{display:flex;gap:1.8vw;margin:auto;font:15px system-ui}#stocks b{color:#ffdb91}footer{border-top:2px ridge #bc8d55;border-bottom:0;min-height:78px;justify-content:center}footer div{flex:1}footer b{display:block;margin-top:3px}
+#map{width:min(100vw,calc((100dvh - 143px)*1.777));aspect-ratio:1672/941;position:relative;isolation:isolate;margin:auto}#stage{display:grid;place-items:center;min-height:calc(100dvh - 143px);background:radial-gradient(#283748,#0b0e17 75%)}#map img,#map svg,canvas,#shade{position:absolute;inset:0;width:100%;height:100%}#shade,canvas{pointer-events:none}#shade{background:#101f50;mix-blend-mode:multiply;opacity:0;transition:.7s}
+.zone{fill:#ffcb5600;stroke:none;cursor:pointer}.zone:hover,.zone:focus-visible,.zone.sel{fill:#ffd05021;stroke:#ffdc8c;stroke-width:3;filter:drop-shadow(0 0 4px #ff9700);outline:none}
+#tip,.tag{position:absolute;pointer-events:none;transform:translate(-50%,-100%);background:#13131ef5;color:#ffdf9c;padding:.35em .72em;white-space:nowrap;border:1px solid #d09d5b;border-radius:4px;box-shadow:0 2px 7px #000c;font-size:clamp(12px,1.2vw,21px)}
+#tip{z-index:2}#marker{position:absolute;pointer-events:none;transform:translate(-50%,-110%);color:#ffd27a;font-size:clamp(20px,2.3vw,40px);filter:drop-shadow(0 2px 2px black);animation:pulse 2s infinite}#marker:after{content:"◆";background:#521b24;border:2px solid #fc6;display:block;font-size:.7em;line-height:1.18;width:1.18em;text-align:center;transform:rotate(45deg)}@keyframes pulse{50%{filter:drop-shadow(0 0 8px #ffc43c);margin-top:-4px}}
+aside,dialog{background:linear-gradient(142deg,#242938,#111523 65%,#202331);border:3px ridge #ca9b5a;box-shadow:inset 0 0 0 4px #080912,0 8px 40px #000a;padding:24px;color:#f8ecd5;line-height:1.43}aside{position:fixed;right:10px;top:70px;bottom:83px;width:min(440px,96vw);overflow:auto;z-index:6}aside.left{left:10px;right:auto}#close{float:right;font:19px system-ui;padding:5px 11px}h1,h2{font-size:26px}p{margin:12px 0}#panel button:not(#close){margin:4px 4px 4px 0}blockquote{margin:14px 0;background:#421a27;border-left:3px solid #cd9451;padding:12px}textarea,pre{background:#0b0e1b;color:#aee8ff;font:16px/1.5 monospace;padding:13px;border:1px solid #685539;width:100%;box-shadow:inset 0 0 8px black;border-radius:4px}textarea{resize:vertical;min-height:115px;display:block;margin:9px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:175px;overflow:auto;color:#9eefd0;font-size:14px}details{margin-top:12px;font:15px/1.5 system-ui}summary{cursor:pointer;color:#ffda92}dialog{width:min(475px,96vw)}dialog::backdrop{background:#020516ac}#list{display:grid;grid-template-columns:1fr 1fr;gap:7px}#list button{font-size:16px}hr{margin:18px 0;border:0;border-top:1px solid #98744e}#reset{color:#ffd59d}#panel .info{font:14px/1.5 system-ui;color:#c0d1db}
+@media(max-width:950px){header,footer{flex-wrap:wrap;gap:6px;padding:8px}#stocks{order:4;width:100%;justify-content:space-around;font-size:12px}header strong{margin-right:auto}button{font-size:14px;padding:8px}#stage{min-height:0}#map{width:100%}footer div{min-width:55%;font-size:15px}aside,aside.left{width:auto;inset:6px;max-width:440px;margin-left:auto}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#marker{animation:none}}
+</style>
+<header><strong>Последний оплот</strong><div id="stocks"></div><button id="labels" aria-pressed="false">Названия</button><button id="weather">Дождь</button><button id="night">Ночь</button><button id="menu">☰ Меню</button></header>
+<div id="stage"><div id="map">
+<img alt="Панорама поселения после Великого разлома" src="data:image/png;base64,VILLAGE_IMAGE">
+<svg viewBox="0 0 1672 941" aria-label="Здания деревни">
+<defs><pattern id="planks" width="21" height="100" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="21" height="100" fill="#825238"/><path d="M1 0V100M18 0V100" stroke="#392223" stroke-width="3"/><path d="M4 0V100M9 40V96" stroke="#d99d60" stroke-width="1.5"/></pattern></defs>
+<g id="repair"><path d="M1003 551 L1107 538 1182 630 1078 642Z" fill="url(#planks)" stroke="#342121" stroke-width="4"/><path d="M1014 562L1115 550M1064 625L1170 613" stroke="#34211a" stroke-width="9"/><path d="M1014 560L1115 548M1064 623L1170 611" stroke="#b68452" stroke-width="5"/></g>
+<path id="rune" d="M397 282l8 6-8 6m10-12 8 6-8 6m10-12 8 6-8 6" stroke="#97ffde" stroke-width="3" fill="none" style="filter:drop-shadow(0 0 4px #16eeba)"/>
+</svg>
+<div id="shade"></div><canvas width="1672" height="941"></canvas>
+<svg id="zones" viewBox="0 0 1672 941"></svg><div id="tags" hidden></div><div id="marker"></div><div id="tip" hidden></div>
+</div></div>
+<footer><div><small id="chapter"></small><b id="goal"></b></div><button id="sites">Все места</button><button id="next" class="main"></button></footer>
+<aside id="panel" hidden><button id="close" aria-label="Закрыть">×</button><div id="content"></div></aside>
+<dialog id="dialog"><div id="sheet"></div><hr><button onclick="this.closest('dialog').close()">Вернуться</button></dialog>
+<script type="text/plain" id="worker">WORKER_JS</script><script>
+const $=s=>document.getElementById(s),panel=$('panel'),dialog=$('dialog');
+const places=[
+['Ворота',243,189,'77,147 124,116 169,145 165,186 221,154 304,174 296,144 343,118 384,148 377,320 440,331 423,247 395,263 375,302 365,332 105,334','Западная дорога','До столицы двенадцать дней пути. Здесь начинается пролог, а после учёта запасов отсюда можно отправить разведчиков.'],
+['Кузница',270,356,'30,519 46,451 119,391 197,391 199,359 251,360 255,364 358,354 497,454 485,541 41,583','Работает','У кузнеца хранится медная пластина со старых ворот. В дальнейшем здесь можно будет делать детали для мельницы и инструменты для строителей.'],
+['Склад',976,540,'690,667 843,561 1145,528 1249,628 1235,733 937,793 713,746','Повреждён','Под навесом ещё сухо, но через пролом в крыше заливает дальние мешки. Складываем здесь зерно и строительные материалы.'],
+['Таверна',806,149,'484,331 520,278 601,246 594,226 651,163 656,116 693,117 693,144 725,120 863,138 865,106 909,108 912,132 946,155 988,170 1028,219 1044,340 946,373 687,382 510,359','Место совета','Сюда после ночного сигнала придут жители. За общим столом обсуждают вылазки, слухи и распределение припасов.'],
+['Мельница',1353,334,'1145,429 1291,329 1310,307 1341,309 1341,334 1447,322 1446,302 1476,305 1481,328 1535,388 1562,487 1510,557 1301,559 1175,506','Глава 4 • Механизмы','Вода идёт с верхнего уступа в русло у колеса. Мельник ждёт новых деталей. В главе 4 здесь можно будет запустить помол с помощью цикла.'],
+['Библиотека',1254,161,'1079,322 1121,262 1164,136 1217,136 1280,175 1399,186 1408,307 1334,302 1295,321 1115,343','Глава 2 • Руины','За уцелевшей аркой хранятся обрывки имперских записей. Восстановление библиотеки откроет задания со строками и срезами.'],
+['Дом травницы',350,607,'145,740 170,681 263,619 264,583 309,584 309,599 453,577 532,655 528,729 693,778 706,822 431,875 172,792','Будущая лечебница','Травница сушит последний урожай. При расширении дома здесь можно разместить больных и лечить участников экспедиций.'],
+['Площадь',761,403,'687,431 722,397 803,397 834,435 834,534 692,543','Колодец','Посреди деревни сходятся дороги от ворот, кузницы и склада. Здесь можно проверить состояние поселения.'],
+['Участок',1326,737,'1145,775 1358,728 1522,764 1517,807 1305,863 1140,819','Свободный фундамент','Место у моста удобно для торговой лавки. В будущем можно будет выбрать, какое здание возвести первым.'],
+['Дальний огонь',1320,54,'1211,86 1292,57 1300,27 1345,22 1418,62 1446,86 1300,79','Старая сигнальная башня','За стенами виден огонь. Кто поддерживает его на заброшенной дороге?']
+];
+const tasks=[
+[0,'У ворот','Стражник','Подъёмник сломан. Камень у ворот молчит уже семьдесят лет. Попробуй прочесть надпись.','Выведи слово «Пробуждение» без кавычек в результате.','print("")','print("Свет") выведет слово Свет. Замени текст в кавычках.','Пробуждение'],
+[1,'Два огня','Кузнец','Верхнее окошко — откуда весть. Нижнее — что случилось. Проверим, работает ли пластина.','Выведи на отдельных строках «Ворота» и «Открыты».','print("Ворота")\n','Добавь вторую команду print() с другим словом.','Ворота\nОткрыты'],
+[1,'Старая запись','Кузнец','Лампа ответила на дальнем склоне! На пластине проступил старый вопрос «Вы нас слышите?»','Закомментируй первую строку с помощью #. Должно остаться только «Слышим».','print("Связи нет")\nprint("Слышим")','Поставь # перед первым print.','Слышим'],
+[2,'Запас на весну','Мельник','До столицы двенадцать дней пути. Запас на обратную дорогу тоже нужен. Сначала отложим зерно для тех, кто останется.','Из запаса grain вычти неприкосновенный запас reserve. Выведи остаток в дневных порциях для отряда.','grain = 84\nreserve = 54\n\n','Вычитание обозначают знаком −. Например, print(a - b).','30']
+];
+const steps=[[0,'Пробуди камень у ворот'],[1,'Передай весть через медную пластину'],[1,'Ответь на сигнал из столицы'],[2,'Вычисли, сколько зерна можно взять в путь'],[2,'Почини крышу до следующего ливня'],[3,'Обсуди экспедицию с советом'],[0,'Проверь припасы у ворот'],[9,'Разведчики вышли на западную дорогу']];
+const key='outpost-demo-01';let st={step:0,drafts:{},party:0},active=-1;
+try{Object.assign(st,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(st))}catch{}}
+const at=i=>steps[st.step][0]===i;
+function place(el,i){el.style.left=places[i][1]/16.72+'%';el.style.top=places[i][2]/9.41+'%'}
+places.forEach(([name,x,y,points],i)=>{
+ const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');p.setAttribute('points',points);p.setAttribute('class','zone');p.setAttribute('tabindex',0);p.setAttribute('role','button');p.setAttribute('aria-label',name);
+ p.onclick=()=>openSite(i);p.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();openSite(i)}};
+ p.onmouseenter=p.onfocus=()=>{if(!$('tags').hidden)return;place($('tip'),i);$('tip').textContent=name;$('tip').hidden=false};
+ p.onmouseleave=p.onblur=()=>$('tip').hidden=true;$('zones').append(p);
+ const tag=document.createElement('div');tag.className='tag';tag.textContent=name;place(tag,i);$('tags').append(tag)
+});
+function refresh(){
+ const k=st.step,i=steps[k][0];$('goal').textContent=steps[k][1];$('chapter').textContent=k<3?'ПРОЛОГ   /   '+(k+1)+' ИЗ 3':'ГЛАВА 1   /   ПЕПЕЛ ИМПЕРИИ';
+ $('repair').style.display=k>=5?'':'none';$('rune').style.display=k?'':'none';
+ $('stocks').innerHTML='<span>Древесина <b>'+(k>=5?6:18)+'</b></span><span>Камень <b>'+(k>=5?4:8)+'</b></span><span>Зерно <b>'+(k===7?84-st.party:k>=4?84:'?')+'</b></span>';
+ $('next').textContent=places[i][0]+'  ›';place($('marker'),i);$('marker').hidden=k===7||!$('tags').hidden;save()
+}
+function hide(){panel.hidden=true;active=-1;document.querySelector('.sel')?.classList.remove('sel')}
+function advance(){st.step++;refresh();openSite(steps[st.step][0])}
+function openSite(i){
+ hide();dialog.close();active=i;$('tip').hidden=true;panel.hidden=false;panel.classList.toggle('left',places[i][1]>1050);$('zones').children[i].classList.add('sel');
+ const k=st.step,[name,,,pts,state,info]=places[i];
+ let html='<small>ПОСЕЛЕНИЕ   /   '+(k<3?'ПРОЛОГ':'ГЛАВА 1')+'</small><h1>'+name+'</h1><hr>';
+ const btn=(title,fn)=>'<button class="main" onclick="'+fn+'">'+title+'</button>';
+ if(at(i)&&k<4){
+ const [,title,who,words,goal,start,hint]=tasks[k];
+ html+='<h2>'+title+'</h2><blockquote><b>'+who+'</b><br>'+words+'</blockquote><p>'+goal+'</p><small>КОД НА PYTHON</small><textarea spellcheck="false" aria-label="Код на Python" id="code" rows="5"></textarea><button id="run">Запустить</button><button class="main" id="check">Проверить</button><pre id="out" aria-live="polite"></pre><details><summary>Подсказка</summary>'+hint+'</details>';
+ }else if(at(i)&&k===4)html+='<h2>Пролом в крыше</h2><p>Вода уже дошла до нижнего ряда мешков. Плотник готов закрыть пролом досками и укрепить основание.</p><blockquote>Древесина 18 − 12 = 6<br>Камень 8 − 4 = 4</blockquote>'+btn('Починить склад','advance()');
+ else if(at(i)&&k===5)html+='<h2>Совет у очага</h2><p>Из 84 порций 54 нужно оставить жителям. Отряду нужны 24 порции на дорогу туда и обратно. Что делать, если придётся задержаться?</p><blockquote>24 порции • Дома останется 60. В пути нет запаса.<br><br>30 порций • Дома останется 54. Отряд получает шесть запасных дней.</blockquote>'+btn('Взять 24','decide(24)')+btn('Взять 30','decide(30)');
+ else if(at(i)&&k===6)html+='<h2>На запад</h2><p>Разведчики готовы. В дорогу берут '+st.party+' порций. В деревне останется '+(84-st.party)+'.</p>'+btn('Отправить разведчиков','advance()')+'<button onclick="st.step=5;advanceBack()">Изменить решение</button>';
+ else if(at(i)&&k===7)html+='<h2>За стенами</h2><p>Разведчики исчезают в тумане. На дальней башне дважды вспыхивает огонь. Стражник медленно поднимает руку в ответ.</p><blockquote>Крыша восстановлена. На складе '+(84-st.party)+' порций. Запас отряда сверх дороги — '+(st.party-24)+' дн.</blockquote><p>Конец пробной истории. Можно продолжить осмотр деревни.</p>'+btn('К панораме','hide()');
+ else {
+ let status=state,description=info;
+ if(i===2&&k>=5){status='Восстановлен';description='Крыша закрыта. Зерно в сухости. Для деревни зарезервировано 54 порции.'}
+ if(i===7)description+=' '+steps[k][1]+'.';
+ if(i===0&&k)status='Камень пробуждён';
+ if(i===1&&k>=3)description='На медной пластине сохранился ответ. «Столица. Западные ворота открыты. Ждём вас».';
+ html+='<h2>'+status+'</h2><p>'+description+'</p><hr><small>СЕЙЧАС</small><p>'+steps[k][1]+'</p>'+btn('Открыть • '+places[steps[k][0]][0],'current()')
+ }
+ $('content').innerHTML=html;panel.scrollTop=0;
+ if($('code')){
+ $('code').value=st.drafts[k]??tasks[k][5];$('code').oninput=()=>{st.drafts[k]=$('code').value;save()};
+ $('run').onclick=()=>execute(false);$('check').onclick=()=>execute(true);statusCode();
+ }
+}
+function advanceBack(){refresh();current()}
+function decide(n){st.party=n;advance()}
+function current(){openSite(steps[st.step][0])}
+$('close').onclick=hide;$('next').onclick=current;
+let py,ready=false,running=false,timeout,taskIndex;
+function statusCode(msg){
+ if(!$('out'))return;
+ $('out').textContent=msg||(ready?'Здесь появится вывод программы.':'Загружаю Python…');
+ $('check').disabled=!ready||running;$('run').disabled=!ready;$('run').textContent=running?'Остановить':'Запустить'
+}
+function boot(msg){
+ clearTimeout(timeout);py?.terminate();running=ready=false;statusCode(msg);
+ const url=URL.createObjectURL(new Blob([$('worker').textContent],{type:'text/javascript'}));py=new Worker(url);URL.revokeObjectURL(url);
+ py.onmessage=({data:d})=>{
+ if(d.ready){ready=true;statusCode(msg);return}
+ if(d.loadError){statusCode('Python не загрузился. Открой файл в другом браузере.');return}
+ clearTimeout(timeout);running=false;
+ if(taskIndex!==st.step||!$('code')){statusCode();return}
+ const issue=d.error?d.error.includes('SyntaxError')?'Проверь кавычки и скобки.':d.error.includes('NameError')?'Проверь написание имён.':'Ошибка в программе.':'';
+ if(d.ok){
+ const k=st.step;const note=['Ворота открылись. Ты слышишь второй щелчок. «У нас только одни ворота», — шепчет стражник.','На склоне зажёгся ответный огонь.','Столица. Западные ворота открыты. Ждём вас.','На дорогу можно выделить до 30 порций. Осталось защитить зерно от дождя.'][k];
+ st.step++;refresh();$('content').innerHTML='<small>ЗАДАНИЕ ВЫПОЛНЕНО</small><h2>'+tasks[k][1]+'</h2><pre id="answer"></pre><blockquote>'+note+'</blockquote><button class="main" onclick="current()">'+steps[st.step][1]+' ›</button>'; $('answer').textContent=d.output;panel.scrollTop=0;
+ }else statusCode((d.output||'')+(issue?'\n'+issue+'\n'+d.error:d.failed!==undefined?'\n'+(d.failed?'Проверь расчёт на других запасах. Используй обе переменные.':'Проверь результат, порядок строк и регистр.'):''))
+ }
+}
+function execute(check){
+ if(running){boot('Выполнение остановлено.');return}
+ const k=taskIndex=st.step,src=$('code').value;
+ if(check&&k===2&&!/^\s*#\s*print\s*\(\s*["']Связи нет["']\s*\)/m.test(src)){statusCode('Сохрани первую команду и поставь перед ней #.');return}
+ running=true;statusCode('Выполняю…');timeout=setTimeout(()=>boot('Программа выполнялась слишком долго. Проверь цикл.'),5000);
+ py.postMessage({src,check,cases:[[{},tasks[k][7]],...(k===3?[[{grain:60,reserve:47},'13'],[{grain:52,reserve:52},'0']]:[])]})
+}
+$('sites').onclick=()=>{$('sheet').innerHTML='<h2>Все места</h2><p>Щёлкни по зданию на карте или выбери его здесь.</p><div id="list">'+places.map(([name],i)=>'<button onclick="openSite('+i+')">'+name+'</button>').join('')+'</div>';dialog.showModal()};
+$('menu').onclick=()=>{$('sheet').innerHTML='<small>SHADOW OF REFACTORING</small><h2>Последний оплот</h2><p>Пробная панорама. Золотой ромб указывает текущую цель. Доступны три задания пролога и начало первой главы. При доступном локальном хранилище браузер запоминает этот путь.</p><p>Можно сразу попробовать управление запасами. Переход заменит текущий этап в этом макете.</p><button onclick="jump(3)">К складу</button> <button id="reset" onclick="jump(0)">С начала</button>';dialog.showModal()};
+function jump(k){if(!confirm('Начать выбранный этап заново? Текущий прогресс макета будет заменён.'))return;dialog.close();hide();st={step:k,party:0,drafts:{}};refresh();boot();current()}
+$('labels').onclick=()=>{$('tip').hidden=true;$('tags').hidden=!$('tags').hidden;$('labels').setAttribute('aria-pressed',!$('tags').hidden);refresh()};
+let rain=false,dark=false;
+$('night').onclick=()=>{dark=!dark;$('shade').style.opacity=dark?.69:0;$('night').textContent=dark?'Утро':'Ночь'};
+$('weather').onclick=()=>{rain=!rain;$('weather').textContent=rain?'Ясно':'Дождь'};
+document.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open)hide()};
+const g=document.querySelector('canvas').getContext('2d'),TAU=Math.PI*2;
+function glow(x,y,r,a){const u=g.createRadialGradient(x,y,0,x,y,r);u.addColorStop(0,'rgba(255,167,55,'+a+')');u.addColorStop(1,'rgba(255,128,26,0)');g.fillStyle=u;g.fillRect(x-r,y-r,2*r,2*r)}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function paint(){
+ const t=reduced?0:performance.now()/1000;g.clearRect(0,0,1672,941);
+ if(rain){g.beginPath();for(let i=0;i<560;i++){let x=(i*1193-t*104%1690+1690)%1690,y=(i*217+t*(520+i%5*50))%960;g.moveTo(x,y);g.lineTo(x-3,y+17)}g.strokeStyle='#badaff55';g.stroke()}
+ g.globalCompositeOperation='screen';
+ glow(253,516,74,.32+.1*Math.sin(t*10));glow(1318,37,st.step>=2?26:8,.68+.25*Math.cos(t*4));
+ if(dark)for(let [x,y] of [[159,247],[355,248],[466,472],[680,318],[789,314],[937,302],[606,309],[737,235],[1316,395],[1263,492],[344,724],[526,692],[250,730]])glow(x,y,47,.85);
+ for(let i=0;i<16;i++){let v=(t*.32+i/16)%1;g.fillStyle='rgba(157,164,183,'+.074*(1-v)+')';g.beginPath();g.arc(224-60*v+9*Math.sin(v*11),347-v*118,11+v*23,0,TAU);g.fill()}
+ for(let i=0;i<44;i++){let x=1450+i*131%120,y=702+i*51%60;g.fillStyle='rgba(194,234,255,'+(.16+.15*Math.sin(t*4+i))+')';g.fillRect(x-25*((y-702)/60)+7*Math.sin(t*3+i),y,6+i%9,1.6)}
+ g.globalCompositeOperation='source-over'
+}
+refresh();paint();setInterval(()=>{if(!document.hidden)paint()},55);boot()
+</script></html>
