@@ -1,0 +1,36 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path='/tmp/chromium' if Path('/tmp/chromium').exists() else None,args=['--no-sandbox'])
+    p=b.new_page(viewport={'width':390,'height':844})
+    errors=[]
+    p.on('pageerror',lambda e: errors.append(str(e)))
+    p.goto(Path('Shadow-Watch-0140.html').resolve().as_uri())
+    p.wait_for_function('runnable')
+    p.set_default_timeout(60000)
+    p.evaluate("()=>{for(let i=0;i<12;i++)opened.add(i);lesson(0)}")
+    p.fill('#code','while True:\n    pass')
+    p.click('#run')
+    p.wait_for_function('busy')
+    p.click('#run')
+    p.wait_for_function('runnable && !busy')
+    p.fill('#code','print(10)')
+    p.click('#check')
+    p.wait_for_function('done && !busy')
+    p.evaluate('beginHunt()')
+    for _ in range(5):
+        p.locator('#moves button').first.click()
+    assert p.evaluate('stage===8')
+    p.click('#skip')
+    p.locator('#moves button').first.click()
+    p.wait_for_function('stage===9&&!animating')
+    p.fill('#code','attack=27\narmor=5\ndamage=attack-armor\nprint(damage)')
+    p.click('#check')
+    p.wait_for_function('done&&!animating')
+    assert p.evaluate('life===21 && foes[0]===18')
+    p.evaluate("document.getElementById('menu').click()")
+    p.click('#restart')
+    assert p.evaluate("scene==='stone' && life===30 && !shard && !foes.length")
+    assert not errors,errors
+    print('OK')
+    b.close()
